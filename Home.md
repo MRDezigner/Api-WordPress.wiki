@@ -1,13 +1,13 @@
-/* 
-* Nosso menu poderá ter quantos níveis o usuário quiser (apesar de não recomendado) 
-* ele irá exibir todos os submenus categorizados na forma em que foram registrados na 
-* área administrativa (wp-admin) do WordPress.
-*/
+Nosso menu poderá ter quantos níveis o usuário quiser (apesar de não recomendado) 
+ele irá exibir todos os submenus categorizados na forma em que foram registrados na 
+área administrativa (_wp-admin_) do WordPress.
 
-`functions.phpà
-/* Só para lembrar, nosso menu já está registrado em nosso functions.php, veja:*/
+`functions.php`
 
-// Configurações do tema
+Só para lembrar, nosso menu já está registrado em nosso `functions.php`, veja:
+
+Configurações do tema
+
     function tutsup_setup() {		
         // Ativa o feed
         add_theme_support( 'automatic-feed-links' );
@@ -30,15 +30,13 @@
     }
     add_action( 'after_setup_theme', 'tutsup_setup' );      
  
-/* 
-* Veja as linhas marcadas acima. Nosso menu se chamará “header“, 
-* você pode modificar esse nome se quiser.
-*/
 
-/*
-* Acredite se quiser, mas você não vai precisar digitar nada em HTML. 
-* Simplesmente abra nosso arquivo header.php e adicione o seguinte ao final:
-*/
+Veja as linhas marcadas acima. Nosso menu se chamará “header“, 
+você pode modificar esse nome se quiser.
+
+
+Acredite se quiser, mas você não vai precisar digitar nada em HTML. 
+Simplesmente abra nosso arquivo header.php e adicione o seguinte ao final:
 
     <?php
     $header_menu_args = array(
@@ -63,30 +61,28 @@
     wp_nav_menu( $header_menu_args );
     ?>
 
-/*
-* Pronto, agora seu menu já deve estar aparecendo sem nenhum estilo. 
-* O único serviço que teremos é em nosso CSS, então vamos para o arquivo css/main-style.css.
-*
-* Observação: É necessário que você configure o menu na área administrativa 
-* do WordPress e selecione “header” como local.
-*
-*
-* CSS do nosso menu
-* Todo menu WordPress pode ter submenus de vários níveis diferentes, 
-* o que indica que o usuário pode optar por adicionar submenu dentro de submenu.
-*
-* Para não privarmos o usuário de ter a possibilidade de criar o menu 
-* da maneira que preferir, vamos exibir todos os submenus categorizados 
-* nos mesmos níveis em que foram incluídos na wp-admin.
-*
-* Para isso, teremos que utilizar alguns truques de CSS, veja:
-*/
 
-/**
- * Menu principal
- */
+Pronto, agora seu menu já deve estar aparecendo sem nenhum estilo. 
+O único serviço que teremos é em nosso CSS, então vamos para o arquivo css/main-style.css.
+
+Observação: É necessário que você configure o menu na área administrativa 
+do WordPress e selecione “header” como local.
+
+###CSS do nosso menu###
+
+Todo menu WordPress pode ter submenus de vários níveis diferentes, 
+o que indica que o usuário pode optar por adicionar submenu dentro de submenu.
+
+Para não privarmos o usuário de ter a possibilidade de criar o menu 
+da maneira que preferir, vamos exibir todos os submenus categorizados 
+nos mesmos níveis em que foram incluídos na wp-admin.
+
+Para isso, teremos que utilizar alguns truques de CSS, veja:
+
+###Menu principal###
  
-/* Container do menu */
+#####Container do menu#####
+
     .main-menu {
         background: #1e88e5;
     }
@@ -106,7 +102,8 @@
         margin: 0 30px;
     }
  
-/* Mantém os sub-menus nas posições corretas */
+#####Mantém os sub-menus nas posições corretas#####
+
     .main-menu li {
         position: relative;
     }
@@ -122,7 +119,8 @@
         padding: 10px 30px 10px 10px;
     }
  
-/* Adiciona uma seta para baixo nos itens que tem sub-menu */
+#####Adiciona uma seta para baixo nos itens que tem sub-menu#####
+
     .main-menu > ul > .menu-item-has-children > a:after{
         display: block;
         content: ' ';
@@ -137,7 +135,8 @@
         z-index: 9998;
     }
  
-/* Mantém os sub-menus mais abaixo nas posições corretas */
+#####Mantém os sub-menus mais abaixo nas posições corretas#####
+
     .menu-item-has-children  {
         position: relative;
     }
@@ -166,7 +165,8 @@
         top: -0;
     }
  
-/* Não precisamos de javascript para mostra os sub-menus */
+#####Não precisamos de javascript para mostra os sub-menus#####
+
     .menu-item-has-children:hover >.sub-menu {
         display: block;
     }
@@ -174,16 +174,12 @@
         background: #eee;
     }
 
-/*
-* A partir daqui, seu menu deverá estar mais ou menos assim:
-*/
+A partir daqui, seu menu deverá estar mais ou menos assim:
 
 ![Menu](https://www.todoespacoonline.com/w/wp-content/uploads/2014/09/Screenshot_7.png)
 
-/*
-* Caso queira baixar o tema que criamos no ponto que paramos nesse tutorial, segue o link:
-*/
+Caso queira baixar o tema que criamos no ponto que paramos nesse tutorial, segue o link:
 
-[https://www.todoespacoonline.com/w/tuts/2014/09/tutsup-tema-basico-1-7.zip](tutsup-tema-basico-1-7.zip)
+<https://www.todoespacoonline.com/w/tuts/2014/09/tutsup-tema-basico-1-7.zip>
 
-[https://www.todoespacoonline.com/w/2014/09/menu-em-temas-wordpress/](TEO)
+Fonte: <https://www.todoespacoonline.com/w/2014/09/menu-em-temas-wordpress/>
