@@ -8,7 +8,7 @@ functions.php
 /* Só para lembrar, nosso menu já está registrado em nosso functions.php, veja:*/
 
 // Configurações do tema
-function tutsup_setup() {		
+`function tutsup_setup() {		
 	// Ativa o feed
 	add_theme_support( 'automatic-feed-links' );
 	
@@ -28,7 +28,7 @@ function tutsup_setup() {
 		'header' => 'Header',
 	) );
 }
-add_action( 'after_setup_theme', 'tutsup_setup' );
+add_action( 'after_setup_theme', 'tutsup_setup' );`
  
 /* 
 * Veja as linhas marcadas acima. Nosso menu se chamará “header“, 
@@ -40,7 +40,7 @@ add_action( 'after_setup_theme', 'tutsup_setup' );
 * Simplesmente abra nosso arquivo header.php e adicione o seguinte ao final:
 */
 
-<?php
+`<?php
 $header_menu_args = array(
 	'theme_location'  => 'header',
 	'menu'            => '',
@@ -61,7 +61,7 @@ $header_menu_args = array(
 );
  
 wp_nav_menu( $header_menu_args );
-?>
+?>`
 
 /*
 * Pronto, agora seu menu já deve estar aparecendo sem nenhum estilo. 
@@ -87,7 +87,7 @@ wp_nav_menu( $header_menu_args );
  */
  
 /* Container do menu */
-.main-menu {
+`.main-menu {
 	background: #1e88e5;
 }
 .main-menu a {
@@ -120,10 +120,10 @@ wp_nav_menu( $header_menu_args );
 }
 .main-menu > ul > .menu-item-has-children > a {
 	padding: 10px 30px 10px 10px;
-}
+}`
  
 /* Adiciona uma seta para baixo nos itens que tem sub-menu */
-.main-menu > ul > .menu-item-has-children > a:after{
+`.main-menu > ul > .menu-item-has-children > a:after{
 	display: block;
 	content: ' ';
 	border: 5px solid transparent; 
@@ -135,10 +135,10 @@ wp_nav_menu( $header_menu_args );
 	width: 5px;
 	position: absolute;
 	z-index: 9998;
-}
+}`
  
 /* Mantém os sub-menus mais abaixo nas posições corretas */
-.menu-item-has-children  {
+`.menu-item-has-children  {
 	position: relative;
 }
  
@@ -164,15 +164,15 @@ wp_nav_menu( $header_menu_args );
 	min-width: 200px;
 	left: 100%;
 	top: -0;
-}
+}`
  
 /* Não precisamos de javascript para mostra os sub-menus */
-.menu-item-has-children:hover >.sub-menu {
+`.menu-item-has-children:hover >.sub-menu {
 	display: block;
 }
 .menu-item-has-children:hover >.sub-menu a:hover {
 	background: #eee;
-}
+}`
 
 /*
 * A partir daqui, seu menu deverá estar mais ou menos assim:
