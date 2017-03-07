@@ -183,3 +183,22 @@ Caso queira baixar o tema que criamos no ponto que paramos nesse tutorial, segue
 <https://www.todoespacoonline.com/w/tuts/2014/09/tutsup-tema-basico-1-7.zip>
 
 Fonte: <https://www.todoespacoonline.com/w/2014/09/menu-em-temas-wordpress/>
+
+
+> Add funcionalidades ao Menu
+
+###Como add class ao link em `wp_nav_menu`###
+
+    function add_menuclass($ulclass) {
+       return preg_replace('/<a /', '<a class="list-group-item"', $ulclass);
+    }
+    add_filter('wp_nav_menu','add_menuclass');
+
+###Remover class em `wp_nav_menu`###
+
+    function remove_css_id_filter($var) {
+        return is_array($var) ? array_intersect($var, array('current-menu-item')) : '';
+    } 
+    add_filter( 'page_css_class', 'remove_css_id_filter', 100, 1);
+    add_filter( 'nav_menu_item_id', 'remove_css_id_filter', 100, 1);
+    add_filter( 'nav_menu_css_class', 'remove_css_id_filter', 100, 1);
